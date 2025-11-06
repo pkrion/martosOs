@@ -49,8 +49,8 @@ class Qconciertos_Agenda_Post_Types {
         );
 
         register_taxonomy(
-            'q_ciudad',
-            array( 'q_concierto', 'q_sala' ),
+            'qconciertos_city',
+            array( 'qconciertos_concert', 'qconciertos_venue' ),
             array(
                 'hierarchical'      => true,
                 'labels'            => $labels,
@@ -58,30 +58,6 @@ class Qconciertos_Agenda_Post_Types {
                 'show_admin_column' => true,
                 'query_var'         => true,
                 'rewrite'           => array( 'slug' => 'ciudad' ),
-            )
-        );
-
-        $genre_labels = array(
-            'name'          => __( 'Géneros', 'qconciertos-agenda' ),
-            'singular_name' => __( 'Género', 'qconciertos-agenda' ),
-            'search_items'  => __( 'Buscar géneros', 'qconciertos-agenda' ),
-            'all_items'     => __( 'Todos los géneros', 'qconciertos-agenda' ),
-            'edit_item'     => __( 'Editar género', 'qconciertos-agenda' ),
-            'update_item'   => __( 'Actualizar género', 'qconciertos-agenda' ),
-            'add_new_item'  => __( 'Añadir nuevo género', 'qconciertos-agenda' ),
-            'menu_name'     => __( 'Géneros musicales', 'qconciertos-agenda' ),
-        );
-
-        register_taxonomy(
-            'q_genero_musical',
-            array( 'q_concierto' ),
-            array(
-                'hierarchical'      => false,
-                'labels'            => $genre_labels,
-                'show_ui'           => true,
-                'show_admin_column' => true,
-                'query_var'         => true,
-                'rewrite'           => array( 'slug' => 'genero-musical' ),
             )
         );
     }
@@ -103,14 +79,14 @@ class Qconciertos_Agenda_Post_Types {
         );
 
         register_post_type(
-            'q_concierto',
+            'qconciertos_concert',
             array(
                 'labels'       => $labels,
                 'public'       => true,
                 'has_archive'  => true,
                 'show_in_rest' => true,
                 'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
-                'taxonomies'   => array( 'q_ciudad', 'q_genero_musical' ),
+                'taxonomies'   => array( 'qconciertos_city' ),
                 'menu_icon'    => 'dashicons-tickets-alt',
             )
         );
@@ -133,17 +109,14 @@ class Qconciertos_Agenda_Post_Types {
         );
 
         register_post_type(
-            'q_sala',
+            'qconciertos_venue',
             array(
                 'labels'       => $labels,
-                'public'       => true,
-                'has_archive'  => true,
-                'rewrite'      => array( 'slug' => 'salas-qconciertos' ),
+                'public'       => false,
                 'show_ui'      => true,
                 'show_in_menu' => true,
-                'show_in_rest' => true,
-                'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
-                'taxonomies'   => array( 'q_ciudad' ),
+                'supports'     => array( 'title', 'editor', 'thumbnail' ),
+                'taxonomies'   => array( 'qconciertos_city' ),
                 'menu_icon'    => 'dashicons-building',
             )
         );

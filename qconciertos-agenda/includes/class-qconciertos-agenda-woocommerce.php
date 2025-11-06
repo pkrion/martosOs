@@ -17,7 +17,7 @@ class Qconciertos_Agenda_WooCommerce {
             return;
         }
 
-        add_action( 'save_post_q_concierto', array( $this, 'ensure_banner_product' ), 20, 3 );
+        add_action( 'save_post_qconciertos_concert', array( $this, 'ensure_banner_product' ), 20, 3 );
         add_filter( 'the_content', array( $this, 'inject_banner_cta' ) );
     }
 
@@ -25,7 +25,7 @@ class Qconciertos_Agenda_WooCommerce {
      * Ensure a hidden product exists for the concert banner.
      */
     public function ensure_banner_product( $post_id, $post, $update ) {
-        $price = get_post_meta( $post_id, '_q_concierto_banner_price', true );
+        $price = get_post_meta( $post_id, '_qconciertos_concert_banner_price', true );
         if ( '' === $price ) {
             return;
         }
@@ -65,22 +65,19 @@ class Qconciertos_Agenda_WooCommerce {
      * Inject call to action in concert single content.
      */
     public function inject_banner_cta( $content ) {
-        if ( ! is_singular( 'q_concierto' ) ) {
+        if ( ! is_singular( 'qconciertos_concert' ) ) {
             return $content;
         }
 
         $product_id = get_post_meta( get_the_ID(), '_qconciertos_banner_product', true );
-        $price      = get_post_meta( get_the_ID(), '_q_concierto_banner_price', true );
+        $price      = get_post_meta( get_the_ID(), '_qconciertos_concert_banner_price', true );
 
         if ( empty( $product_id ) || empty( $price ) ) {
             return $content;
         }
 
-        $affiliate        = get_post_meta( get_the_ID(), '_q_concierto_affiliate', true );
-        $uber_enabled     = '1' === get_post_meta( get_the_ID(), '_q_concierto_uber_enabled', true );
-        $uber_link        = get_post_meta( get_the_ID(), '_q_concierto_uber_link', true );
-        $booking_enabled  = '1' === get_post_meta( get_the_ID(), '_q_concierto_booking_enabled', true );
-        $booking_link     = get_post_meta( get_the_ID(), '_q_concierto_booking_link', true );
+        $affiliate = get_post_meta( get_the_ID(), '_qconciertos_concert_affiliate', true );
+        $uber      = get_post_meta( get_the_ID(), '_qconciertos_concert_uber', true );
 
         $cta  = '<div class="qconciertos-banner-cta">';
         $cta .= '<h2>' . esc_html__( 'Potencia tu concierto', 'qconciertos-agenda' ) . '</h2>';
@@ -91,12 +88,8 @@ class Qconciertos_Agenda_WooCommerce {
             $cta .= '<p><a class="qconciertos-affiliate" href="' . esc_url( $affiliate ) . '" target="_blank" rel="nofollow sponsored">' . esc_html__( 'Descubre ofertas exclusivas', 'qconciertos-agenda' ) . '</a></p>';
         }
 
-        if ( $uber_enabled && $uber_link ) {
-            $cta .= '<p><a class="qconciertos-uber" href="' . esc_url( $uber_link ) . '" target="_blank" rel="nofollow sponsored">' . esc_html__( 'Viaja con Uber al concierto', 'qconciertos-agenda' ) . '</a></p>';
-        }
-
-        if ( $booking_enabled && $booking_link ) {
-            $cta .= '<p><a class="qconciertos-booking" href="' . esc_url( $booking_link ) . '" target="_blank" rel="nofollow sponsored">' . esc_html__( 'Reserva alojamiento cercano', 'qconciertos-agenda' ) . '</a></p>';
+        if ( $uber ) {
+            $cta .= '<p><a class="qconciertos-uber" href="' . esc_url( $uber ) . '" target="_blank" rel="nofollow sponsored">' . esc_html__( 'Viaja con Uber al concierto', 'qconciertos-agenda' ) . '</a></p>';
         }
 
         $cta .= '</div>';

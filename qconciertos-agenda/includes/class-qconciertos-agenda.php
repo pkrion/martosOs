@@ -38,13 +38,6 @@ class Qconciertos_Agenda {
     protected $cron;
 
     /**
-     * Sheets helper.
-     *
-     * @var Qconciertos_Agenda_Sheets
-     */
-    protected $sheets;
-
-    /**
      * Gemini client.
      *
      * @var Qconciertos_Agenda_Gemini_Client
@@ -64,13 +57,6 @@ class Qconciertos_Agenda {
      * @var Qconciertos_Agenda_WooCommerce
      */
     protected $woocommerce;
-
-    /**
-     * Logger instance.
-     *
-     * @var Qconciertos_Agenda_Logger
-     */
-    protected $logger;
 
     /**
      * Return the single instance of the class.
@@ -100,11 +86,9 @@ class Qconciertos_Agenda {
         require_once QCONCIERTOS_AGENDA_PLUGIN_DIR . 'includes/class-qconciertos-agenda-admin.php';
         require_once QCONCIERTOS_AGENDA_PLUGIN_DIR . 'includes/class-qconciertos-agenda-frontend.php';
         require_once QCONCIERTOS_AGENDA_PLUGIN_DIR . 'includes/class-qconciertos-agenda-gemini-client.php';
-        require_once QCONCIERTOS_AGENDA_PLUGIN_DIR . 'includes/class-qconciertos-agenda-sheets.php';
         require_once QCONCIERTOS_AGENDA_PLUGIN_DIR . 'includes/class-qconciertos-agenda-cron.php';
         require_once QCONCIERTOS_AGENDA_PLUGIN_DIR . 'includes/class-qconciertos-agenda-rest.php';
         require_once QCONCIERTOS_AGENDA_PLUGIN_DIR . 'includes/class-qconciertos-agenda-woocommerce.php';
-        require_once QCONCIERTOS_AGENDA_PLUGIN_DIR . 'includes/class-qconciertos-agenda-logger.php';
     }
 
     /**
@@ -130,13 +114,11 @@ class Qconciertos_Agenda {
      * Initialise plugin components after all plugins loaded.
      */
     public function init_components() {
-        $this->gemini      = new Qconciertos_Agenda_Gemini_Client();
-        $this->logger      = new Qconciertos_Agenda_Logger();
-        $this->sheets      = new Qconciertos_Agenda_Sheets( $this->logger );
-        $this->admin       = new Qconciertos_Agenda_Admin( $this->gemini, $this->logger, $this->sheets );
-        $this->frontend    = new Qconciertos_Agenda_Frontend();
-        $this->cron        = new Qconciertos_Agenda_Cron( $this->gemini, $this->logger, $this->sheets );
-        $this->rest        = new Qconciertos_Agenda_REST();
+        $this->gemini = new Qconciertos_Agenda_Gemini_Client();
+        $this->admin  = new Qconciertos_Agenda_Admin( $this->gemini );
+        $this->frontend = new Qconciertos_Agenda_Frontend();
+        $this->cron = new Qconciertos_Agenda_Cron( $this->gemini );
+        $this->rest = new Qconciertos_Agenda_REST();
         $this->woocommerce = new Qconciertos_Agenda_WooCommerce();
 
         $this->admin->init();

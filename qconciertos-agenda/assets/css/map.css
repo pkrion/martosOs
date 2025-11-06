@@ -12,22 +12,10 @@
     margin-bottom: 1rem;
 }
 
-.qconciertos-mapa__field {
+.qconciertos-mapa__filters label {
     display: flex;
     flex-direction: column;
-    min-width: 180px;
-}
-
-.qconciertos-mapa__field label {
     font-weight: 600;
-    margin-bottom: 0.25rem;
-}
-
-.qconciertos-mapa__field input,
-.qconciertos-mapa__field select {
-    padding: 0.4rem 0.5rem;
-    border: 1px solid #ccd0d4;
-    border-radius: 4px;
 }
 
 .qconciertos-mapa__map {
@@ -41,58 +29,6 @@
 .qconciertos-mapa__list article {
     border-bottom: 1px solid #eee;
     padding: 0.75rem 0;
-}
-
-.qconciertos-mapa__list article:last-child {
-    border-bottom: none;
-}
-
-.qconciertos-mapa__list .badge {
-    display: inline-block;
-    padding: 0.2rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    margin-left: 0.25rem;
-    background: #f3f4f6;
-}
-
-.badge--sold {
-    background: #dc2626;
-    color: #fff;
-}
-
-.badge--reserved {
-    background: #f59e0b;
-    color: #fff;
-}
-
-.qconciertos-popup {
-    font-size: 0.9rem;
-}
-
-.qconciertos-popup__actions {
-    margin-top: 0.5rem;
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-}
-
-.qconciertos-mapa__list.is-loading::after {
-    content: '';
-    display: block;
-    width: 32px;
-    height: 32px;
-    border: 3px solid #ddd;
-    border-top-color: #2271b1;
-    border-radius: 50%;
-    margin: 1rem auto;
-    animation: qconciertos-spin 1s linear infinite;
-}
-
-@keyframes qconciertos-spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
 }
 
 .qconciertos-banner-cta {
