@@ -1,0 +1,7 @@
+.qconciertos-meta input[type="text"],
+.qconciertos-meta input[type="url"],
+.qconciertos-meta input[type="email"],
+.qconciertos-meta input[type="datetime-local"],
+.qconciertos-meta input[type="number"] {
+    width: 100%;
+}
